@@ -1,0 +1,713 @@
+/* ==============================
+   1. Main Application Layout
+============================== */
+
+.app-container {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  grid-template-rows: 75px 1fr;
+  min-height: 100vh;
+  background: #f0f4fc;
+  color: #101828;
+}
+
+
+/* ==============================
+   2. Header
+============================== */
+
+.header {
+  grid-column: 1 / -1;
+  background: #061d42;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 25px;
+}
+
+.header h2 {
+  font-size: 25px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.header p {
+  font-size: 13px;
+  color: #d4e0f2;
+  margin: 3px 0 0;
+}
+
+
+/* ==============================
+   3. Sidebar
+============================== */
+
+.sidebar {
+  background: linear-gradient(
+    180deg,
+    #061d42,
+    #082751
+  );
+
+  color: white;
+  padding: 32px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar-menu button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 15px 18px;
+  background: transparent;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.sidebar-menu button:hover {
+  background: #123c70;
+}
+
+.sidebar-menu button.active {
+  background: #0866f5;
+  box-shadow: 0 4px 12px #0059e533;
+}
+
+
+/* Sidebar Truck Illustration */
+
+.sidebar-decoration {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin-top: auto;
+  padding-top: 40px;
+  padding-bottom: 15px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.sidebar-truck {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+
+/* ==============================
+   4. Main Content
+============================== */
+
+.main-content {
+  padding: 20px;
+  min-width: 0;
+}
+
+.dashboard-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.heading-icon {
+  background: #dceaff;
+  color: #0866ed;
+  padding: 12px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dashboard-heading h1 {
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0 0 6px;
+  color: #101828;
+}
+
+.dashboard-heading p {
+  font-size: 15px;
+  color: #475569;
+  margin: 0;
+}
+
+
+/* ==============================
+   5. Dashboard Statistics Cards
+============================== */
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid #0000000d;
+  box-shadow: 0 2px 5px #00000008;
+  transition: transform 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+}
+
+.stat-icon {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.stat-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 5px;
+  color: #101828;
+}
+
+.stat-card h2 {
+  font-size: 34px;
+  font-weight: 800;
+  margin: 0;
+  color: #101828;
+}
+
+
+/* Total Shipments Card */
+
+.total-card {
+  background: #dceaff;
+}
+
+.total-card .stat-icon {
+  background: #c9dfff;
+  color: #0866e9;
+}
+
+
+/* In Transit Card */
+
+.transit-card {
+  background: #e3f9e7;
+}
+
+.transit-card .stat-icon {
+  background: #d1f5d7;
+  color: #16a34a;
+}
+
+
+/* Out for Delivery Card */
+
+.delivery-card {
+  background: #eee7fc;
+}
+
+.delivery-card .stat-icon {
+  background: #e2d5fa;
+  color: #8054d8;
+}
+
+
+/* Delivered Card */
+
+.delivered-card {
+  background: #dcfce7;
+}
+
+.delivered-card .stat-icon {
+  background: #c6f6d5;
+  color: #079c36;
+}
+
+
+/* ==============================
+   6. Add and Track Shipment Panels
+============================== */
+
+.forms-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 4px 12px #0f172a0d;
+  min-width: 0;
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 23px;
+  font-weight: 750;
+  margin: 0 0 18px;
+  color: #101828;
+}
+
+.panel-title svg {
+  color: #0866e9;
+  width: 28px;
+  height: 28px;
+}
+
+
+/* ==============================
+   7. Shipment Form
+============================== */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #101828;
+}
+
+.form-group label span {
+  color: #dc2626;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.app-container input,
+.app-container select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #101828;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.app-container input::placeholder {
+  color: #64748b;
+}
+
+.app-container input:focus,
+.app-container select:focus {
+  border-color: #0866f5;
+  box-shadow: 0 0 0 3px #0866f51a;
+}
+
+
+/* ==============================
+   8. Primary Buttons
+============================== */
+
+.primary-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: #0866f5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.primary-btn:hover {
+  background: #0052cc;
+  box-shadow: 0 3px 10px #0866f533;
+}
+
+.primary-btn:active {
+  transform: scale(0.98);
+}
+
+.add-btn {
+  width: 100%;
+  margin-top: 5px;
+}
+
+
+/* ==============================
+   9. Track Shipment Search
+============================== */
+
+.search-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.search-form input {
+  flex: 1;
+}
+
+.tracking-result {
+  background: #e8faed;
+  border: 1px solid #c6ebd1;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.tracking-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.tracking-header > svg {
+  color: #16a34a;
+  flex-shrink: 0;
+}
+
+.tracking-header h3 {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.tracking-header .status-badge {
+  margin-left: auto;
+}
+
+.tracking-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.tracking-details > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tracking-details svg {
+  color: #64748b;
+}
+
+
+/* ==============================
+   10. Shipment Status Badges
+============================== */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-badge.in-transit {
+  background: #dbeafe;
+  color: #0866e9;
+}
+
+.status-badge.out-for-delivery {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.status-badge.delivered {
+  background: #d1fae5;
+  color: #047857;
+}
+
+
+/* ==============================
+   11. All Shipments Table
+============================== */
+
+.table-panel {
+  padding: 18px;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table-container table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table-container thead {
+  background: #e0e8fa;
+}
+
+.table-container th {
+  padding: 14px 12px;
+  font-size: 14px;
+  font-weight: 750;
+  color: #101828;
+  white-space: nowrap;
+}
+
+.table-container th:first-child {
+  border-radius: 8px 0 0 8px;
+}
+
+.table-container th:last-child {
+  border-radius: 0 8px 8px 0;
+}
+
+.table-container td {
+  padding: 14px 12px;
+  font-size: 14px;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: middle;
+}
+
+.table-container tbody tr:hover {
+  background: #f8faff;
+}
+
+.tracking-number {
+  font-weight: 750;
+  color: #101828;
+}
+
+.table-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.table-info svg {
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.table-container select {
+  min-width: 150px;
+  padding: 10px;
+}
+
+.update-btn {
+  padding: 11px 16px;
+  font-size: 14px;
+}
+
+.empty-table {
+  text-align: center;
+  color: #64748b;
+  padding: 30px !important;
+}
+
+
+/* ==============================
+   12. Success and Error Messages
+============================== */
+
+.message {
+  background: #e0edff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.error-message {
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* ==============================
+   13. Responsive Design
+============================== */
+
+@media (max-width: 1300px) {
+
+  .app-container {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .stat-card {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .stat-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .stat-icon svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .stat-card h3 {
+    font-size: 14px;
+  }
+
+  .stat-card h2 {
+    font-size: 30px;
+  }
+
+}
+
+@media (max-width: 1100px) {
+
+  .stats-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .forms-container {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .app-container {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .header {
+    padding: 15px;
+  }
+
+  .sidebar {
+    padding: 12px;
+  }
+
+  .sidebar-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .sidebar-menu button {
+    padding: 12px;
+    font-size: 13px;
+    gap: 8px;
+  }
+
+  .sidebar-decoration {
+    display: none;
+  }
+
+  .main-content {
+    padding: 12px;
+  }
+
+  .dashboard-heading h1 {
+    font-size: 23px;
+  }
+
+  .dashboard-heading p {
+    font-size: 13px;
+  }
+
+  .heading-icon {
+    padding: 8px;
+  }
+
+  .heading-icon svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .panel {
+    padding: 15px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .stats-container {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .search-form {
+    flex-direction: column;
+  }
+
+  .tracking-header .status-badge {
+    margin-left: 0;
+  }
+
+}

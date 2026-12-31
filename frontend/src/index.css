@@ -1,0 +1,69 @@
+/* Global CSS Reset */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Root Styling */
+
+:root {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #101828;
+  background-color: #f0f4fc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Body Styling */
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+/* React Root */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Form Elements */
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Smooth Scrolling */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar Styling */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f0f4fc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b8c7df;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #849bbd;
+}
