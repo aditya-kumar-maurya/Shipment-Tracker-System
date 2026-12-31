@@ -3,9 +3,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
-from database import get_db
-from models import Shipment
-from schemas import (
+from backend.database import get_db
+from backend.models import Shipment
+from backend.schemas import (
     ShipmentCreate,
     ShipmentUpdate,
     ShipmentResponse
@@ -17,7 +17,7 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Step 2: Connect React frontend with backend
+# Step 2: CORS configuration
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -30,9 +30,18 @@ app.add_middleware(
 )
 
 
-# Step 3: Add a new shipment
+# Step 3: API health check
+@app.get("/api")
+def health_check():
+    return {
+        "message": "Shipment Tracker API is running",
+        "status": "success"
+    }
+
+
+# Step 4: Add a new shipment
 @app.post(
-    "/shipments",
+    "/api/shipments",
     response_model=ShipmentResponse,
     status_code=201
 )
@@ -69,9 +78,9 @@ def add_shipment(
     return new_shipment
 
 
-# Step 4: Get all shipments
+# Step 5: Get all shipments
 @app.get(
-    "/shipments",
+    "/api/shipments",
     response_model=list[ShipmentResponse]
 )
 def get_all_shipments(
@@ -85,9 +94,9 @@ def get_all_shipments(
     return shipments
 
 
-# Step 5: Track shipment by tracking number
+# Step 6: Track shipment by tracking number
 @app.get(
-    "/shipments/{tracking_number}",
+    "/api/shipments/{tracking_number}",
     response_model=ShipmentResponse
 )
 def track_shipment(
@@ -108,9 +117,9 @@ def track_shipment(
     return shipment
 
 
-# Step 6: Update shipment status
+# Step 7: Update shipment status
 @app.put(
-    "/shipments/{tracking_number}",
+    "/api/shipments/{tracking_number}",
     response_model=ShipmentResponse
 )
 def update_shipment(

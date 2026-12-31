@@ -17,8 +17,10 @@ import {
 
 import "./App.css";
 
-// Backend API URL
-const API_URL = "http://127.0.0.1:8000/shipments";
+// Backend API URL for local and production environments
+const API_URL = import.meta.env.DEV
+  ? "http://127.0.0.1:8000/api/shipments"
+  : "/api/shipments";
 
 // Available shipment statuses
 const STATUSES = [

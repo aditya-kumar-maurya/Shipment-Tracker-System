@@ -3,32 +3,38 @@ from pathlib import Path
 from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker, declarative_base
+from sqlalchemy.pool import NullPool
 
-# Step 1: Load environment variables
+# Step 1: Load local environment variables
 load_dotenv(Path(__file__).with_name(".env"))
 
 # Step 2: Get database URL
 DATABASE_URL = os.getenv("DATABASE_URL")
 
-# Step 3: Create database engine
+# Step 3: Validate database URL
+if not DATABASE_URL:
+    raise RuntimeError("DATABASE_URL environment variable is missing")
+
+# Step 4: Create database engine
 engine = create_engine(
     DATABASE_URL,
     pool_pre_ping=True,
+    poolclass=NullPool,
     connect_args={"sslmode": "require"}
 )
 
-# Step 4: Create database session
+# Step 5: Create database session
 SessionLocal = sessionmaker(
     autocommit=False,
     autoflush=False,
     bind=engine
 )
 
-# Step 5: Create base class for models
+# Step 6: Create base class for models
 Base = declarative_base()
 
 
-# Step 6: Database session dependency
+# Step 7: Database session dependency
 def get_db():
     db = SessionLocal()
 
@@ -38,7 +44,7 @@ def get_db():
         db.close()
 
 
-# Step 7: Test database connection
+# Step 8: Test database connection
 if __name__ == "__main__":
     try:
         with engine.connect() as connection:
